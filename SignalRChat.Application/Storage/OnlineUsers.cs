@@ -1,6 +1,11 @@
-﻿using System.Collections.Concurrent;
+﻿using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace SignalRChat.Web.Storage
+namespace SignalRChat.Application.Storage
 {
     public static class OnlineUsers
     {
@@ -12,6 +17,6 @@ namespace SignalRChat.Web.Storage
         //و همزمان چند کاربر وصل شوند یا قطع شوند، ممکن است با خطاهای همزمانی رو به رو شیم
         //ConcurrentDictionary برای دسترسی همزمان چند Thread طراحی شده است و برای این سناریو مناسب‌تر است
         public static ConcurrentDictionary<string, OnlineUser> Users { get; }
-        = new();
+            = new();
     }
 }

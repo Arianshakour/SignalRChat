@@ -10,7 +10,7 @@ namespace SignalRChat.Application.Interfaces
 {
     public interface IChatService
     {
-        Task<Message> SaveMessageAsync(string text);
+        Task<ChatMessageDto> SaveMessageAsync(SendMessageDto dto,string senderConnectionId);
         Task<List<ChatMessageDto>> GetMessagesAsync();
     }
 }

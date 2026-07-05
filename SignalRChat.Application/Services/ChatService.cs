@@ -14,24 +14,50 @@ namespace SignalRChat.Application.Services
     public class ChatService : IChatService
     {
         private readonly ChatDbContext _context;
-
-        public ChatService(ChatDbContext context)
+        private readonly IOnlineUserService _onlineUserService;
+        public ChatService(ChatDbContext context, IOnlineUserService onlineUserService)
         {
             _context = context;
+            _onlineUserService = onlineUserService;
         }
 
-        public async Task<Message> SaveMessageAsync(string text)
+        public async Task<ChatMessageDto> SaveMessageAsync(SendMessageDto dto,string senderConnectionId)
         {
-            var message = new Message
+            var entity = new Message
             {
-                Text = text
+                Text = dto.Message,
+                CreatedAt = DateTime.Now
             };
 
-            _context.Messages.Add(message);
+            _context.Messages.Add(entity);
 
             await _context.SaveChangesAsync();
 
-            return message;
+            //فرستنده پیام
+            var sender = _onlineUserService.Get(senderConnectionId);
+
+            OnlineUserDto? receiver = null;
+
+            if (!string.IsNullOrWhiteSpace(dto.ReceiverConnectionId))
+            {
+                receiver =_onlineUserService.Get(dto.ReceiverConnectionId);
+            }
+            return new ChatMessageDto
+            {
+                Id = entity.Id,
+
+                Text = entity.Text,
+
+                Time = entity.CreatedAt.ToString("HH:mm"),
+
+                Sender = sender?.UserName ?? "",
+
+                SenderConnectionId = senderConnectionId,
+
+                ReceiverConnectionId = dto.ReceiverConnectionId,
+
+                IsPrivate = dto.ReceiverConnectionId != null
+            };
         }
         public async Task<List<ChatMessageDto>> GetMessagesAsync()
         {

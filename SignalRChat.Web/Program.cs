@@ -15,6 +15,7 @@ builder.Services.AddDbContext<ChatDbContext>(options =>
         builder.Configuration.GetConnectionString("ChatAppDb"));
 });
 builder.Services.AddScoped<IChatService, ChatService>();
+builder.Services.AddScoped<IOnlineUserService, OnlineUserService>();
 builder.Services.AddSignalR();
 
 

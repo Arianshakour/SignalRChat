@@ -4,6 +4,12 @@ const connection = new signalR.HubConnectionBuilder()//یک کانکشن جدی�
     .withAutomaticReconnect()//اگر قطع شد خودش وصل میشه
     .build();
 
+//متغیر برای اینکه پابلیک باشه چتمان یا پرایوت
+let selectedConnectionId = null;
+
+let myConnectionId = "";
+
+
 //این تابع هر وقت سرور
 // منطورم همون کلاس chatHub.cs
 //سرور گفتش ReceiveMessage
@@ -19,11 +25,11 @@ const connection = new signalR.HubConnectionBuilder()//یک کانکشن جدی�
 
 //});
 //شد این
-connection.on("ReceiveMessage", function (id, text, time) {
+connection.on("ReceiveMessage", function (message) {
 
     const li = document.createElement("li");
 
-    li.innerHTML = `<b>#${id}</b> ${text} <small>${time}</small>`;
+    li.innerHTML = `<b>#${message.id}</b> ${message.text} <small>${message.time}</small>`;
 
     document.getElementById("messages").appendChild(li);
 
@@ -47,9 +53,18 @@ connection.start()
 //در واقع اینجا از کلاینت میریم به سرور
 document.getElementById("sendBtn").addEventListener("click", function () {
 
-    const message = document.getElementById("message").value;
+    const message =
+        document.getElementById("message").value;
 
-    connection.invoke("SendMessage", message);
+    const dto = {
+
+        message: message,
+
+        receiverConnectionId: selectedConnectionId
+
+    };
+
+    connection.invoke("SendMessage", dto);
 
 });
 
@@ -60,6 +75,7 @@ document.getElementById("connectBtn")
             document.getElementById("userName").value;
 
         connection.invoke("Join", name);
+        
 
     });
 
@@ -83,3 +99,29 @@ connection.on("UserLeft", function (name) {
     document.getElementById("messages").appendChild(li);
 
 });
+
+
+connection.on("OnlineUsers", function (users) {
+    const ul = document.getElementById("onlineUsers");
+    ul.innerHTML = "";
+
+    users.forEach(function (user) {
+
+        const li =
+            document.createElement("li");
+
+        li.innerHTML =
+            "🟢 " + user.userName;
+
+        li.dataset.id = user.connectionId;
+
+        li.addEventListener("click", function () {
+            selectedConnectionId = this.dataset.id;
+        });
+
+        ul.appendChild(li);
+
+    });
+
+});
+
