@@ -1,0 +1,54 @@
+﻿@using SignalRChat.Application.DTOs
+@model List<ChatMessageDto>
+
+@{
+    ViewData["Title"] = "Chat";
+}
+
+<h2>SignalR Chat</h2>
+
+<hr />
+<input id="userName" placeholder="نام خود را وارد کنید" />
+
+<button id="connectBtn">
+    اتصال
+</button>
+
+<hr />
+
+<div id="status">
+    در حال اتصال...
+</div>
+
+<br />
+
+<input id="message" type="text" />
+
+<button class="btn btn-success" id="sendBtn">
+    ارسال
+</button>
+
+<hr />
+
+<ul id="messages">
+
+    @foreach (var item in Model)
+    {
+        <li>
+
+            <b>#@item.Id</b>
+
+            @item.Text
+
+            <small>@item.Time</small>
+
+        </li>
+    }
+
+</ul>
+
+@section Scripts {
+
+    <script src="~/js/chat.js"></script>
+
+}
