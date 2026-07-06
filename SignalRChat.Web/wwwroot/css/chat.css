@@ -1,0 +1,44 @@
+#chatBox {
+    height: 500px;
+    overflow-y: auto;
+}
+
+#messages {
+    list-style: none;
+    padding: 10px;
+}
+
+    #messages li {
+        margin-bottom: 12px;
+    }
+
+#onlineUsers li {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#onlineUsers li:hover {
+    background-color: #f3f3f3;
+}
+
+#onlineUsers li.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.my-message {
+    margin-left: auto;
+    background-color: #d1e7dd;
+}
+
+.other-message {
+    margin-right: auto;
+    background-color: #f8f9fa;
+}

@@ -4,7 +4,7 @@
 @{
     ViewData["Title"] = "Chat";
 }
-
+<link rel="stylesheet" href="~/css/chat.css" />
 <h2>SignalR Chat</h2>
 
 <hr />
@@ -20,38 +20,107 @@
     در حال اتصال...
 </div>
 
-<br />
+<div class="container mt-4">
 
-<input id="message" type="text" />
+    <div class="row">
 
-<button class="btn btn-success" id="sendBtn">
-    ارسال
-</button>
+        <!-- Online Users -->
 
-<hr />
+        <div class="col-md-3">
 
-<ul id="messages">
+            <div class="card">
 
-    @foreach (var item in Model)
-    {
-        <li>
+                <div class="card-header">
 
-            <b>#@item.Id</b>
+                    Online Users
 
-            @item.Text
+                </div>
 
-            <small>@item.Time</small>
+                <div class="card-body p-0">
 
-        </li>
-    }
+                    <ul id="onlineUsers"
+                        class="list-group list-group-flush">
+                    </ul>
 
-</ul>
-<h3>Online Users</h3>
+                </div>
 
-<ul id="onlineUsers"></ul>
+            </div>
 
-@section Scripts {
+        </div>
 
-    <script src="~/js/chat.js"></script>
+        <!-- Chat -->
 
-}
+        <div class="col-md-9">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <span id="chatTitle">
+
+                            Public Chat
+
+                        </span>
+
+                        <button id="publicChatBtn"
+                                class="btn btn-sm btn-secondary">
+
+                            Public
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body"
+                     id="chatBox">
+
+                    <ul id="messages">
+
+                        @foreach (var item in Model)
+                        {
+                            <li>
+
+                                <b>#@item.Id</b>
+
+                                @item.Text
+
+                                <small>@item.Time</small>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <div class="input-group">
+
+                        <input id="message"
+                               class="form-control"
+                               placeholder="پیام..." />
+
+                        <button id="sendBtn"
+                                class="btn btn-primary">
+
+                            ارسال
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

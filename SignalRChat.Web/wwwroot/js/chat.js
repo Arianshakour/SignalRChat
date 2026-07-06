@@ -25,15 +25,74 @@ let myConnectionId = "";
 
 //});
 //شد این
+//connection.on("ReceiveMessage", function (message) {
+
+//    const li = document.createElement("li");
+
+//    li.innerHTML = `<b>#${message.id}</b> ${message.text} <small>${message.time}</small>`;
+
+//    document.getElementById("messages").appendChild(li);
+
+//});
+//البته شد این
 connection.on("ReceiveMessage", function (message) {
+
+    console.log(message);
+    
+
+    renderMessage(message);
+
+});
+
+function renderMessage(message) {
 
     const li = document.createElement("li");
 
-    li.innerHTML = `<b>#${message.id}</b> ${message.text} <small>${message.time}</small>`;
+    li.classList.add("message");
 
-    document.getElementById("messages").appendChild(li);
+    const isMine =
+        message.senderConnectionId === myConnectionId;
 
-});
+    console.log(isMine);
+
+    if (isMine) {
+
+        li.classList.add("my-message");
+
+    }
+    else {
+
+        li.classList.add("other-message");
+
+    }
+
+    let title = "🌍 Public";
+
+    if (message.isPrivate) {
+
+        title = "🔒 Private";
+
+    }
+
+    li.innerHTML = `
+        <div>
+
+            <b>${title}</b><br>
+
+            ${message.text}
+
+            <br>
+
+            <small>${message.time}</small>
+
+        </div>
+    `;
+
+    document
+        .getElementById("messages")
+        .appendChild(li);
+
+}
 
 //این تابع اصلی است وقتی کانکشن وصل شد مینویسد Connected در غیر این صورت خطا در کنسول مینویسد
 connection.start()
@@ -102,21 +161,39 @@ connection.on("UserLeft", function (name) {
 
 
 connection.on("OnlineUsers", function (users) {
+
     const ul = document.getElementById("onlineUsers");
+
     ul.innerHTML = "";
 
     users.forEach(function (user) {
 
-        const li =
-            document.createElement("li");
+        const li = document.createElement("li");
 
-        li.innerHTML =
-            "🟢 " + user.userName;
+        li.className = "list-group-item";
+
+        li.innerHTML = "🟢 " + user.userName;
 
         li.dataset.id = user.connectionId;
 
         li.addEventListener("click", function () {
+
+            // حذف رنگ همه کاربران
+            document.querySelectorAll("#onlineUsers li")
+                .forEach(function (item) {
+
+                    item.classList.remove("active");
+
+                });
+
+            // انتخاب کاربر جدید
+            this.classList.add("active");
+
             selectedConnectionId = this.dataset.id;
+
+            document.getElementById("chatTitle").innerHTML =
+                "🔒 Private Chat : " + user.userName;
+
         });
 
         ul.appendChild(li);
@@ -124,4 +201,29 @@ connection.on("OnlineUsers", function (users) {
     });
 
 });
+
+connection.on("MyConnectionId",function (id) {
+
+        myConnectionId = id;
+
+        console.log(myConnectionId);
+
+    });
+
+document.getElementById("publicChatBtn")
+    .addEventListener("click", function () {
+
+        selectedConnectionId = null;
+
+        document.getElementById("chatTitle").innerHTML =
+            "Public Chat";
+
+        document.querySelectorAll("#onlineUsers li")
+            .forEach(function (item) {
+
+                item.classList.remove("active");
+
+            });
+
+    });
 

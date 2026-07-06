@@ -74,6 +74,11 @@ namespace SignalRChat.Web.Hubs
             //await Clients.Others.SendAsync(
             //    "UserJoined",
             //    userName);
+           
+            //اینجا به کسی که جوین شده میگیم کانکشن ایدی تو این است
+            await Clients.Caller.SendAsync(
+                "MyConnectionId",
+                Context.ConnectionId);
 
             await RefreshOnlineUsers();
         }
